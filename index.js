@@ -1,6 +1,6 @@
 require('dotenv').config();
 const express = require('express')
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const cors = require('cors');
 const app = express()
 const port = process.env.PORT || 3000;
@@ -27,23 +27,43 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
 
+    // Foods Data Collection
     const myData = client.db('FoodsData');
     const myCol = myData.collection('foods')
+
+    // Requested Data Collection
+    const reqCol = myData.collection('requested_foods')
 
 
     // food related api
     app.post('/foods', async (req, res) => {
       const newFoods = req.body;
-      console.log(newFoods)
       const result = await myCol.insertOne(newFoods);
       res.send(result)
     })
 
     app.get('/foods', async (req, res) => {
-      const result = await myCol
-        .find({ availability: 'Available' })
-        .sort({ name: 1 })
-        .toArray();
+      const userEmail = req.query.email;
+
+      let query = {};
+
+      if (userEmail) {
+        console.log("Filtering by donor email:", userEmail);
+        query.user_email = userEmail;
+      } else {
+        console.log("No email filter, showing only available foods");
+        query.availability = 'Available';
+      }
+
+      const result = await myCol.find(query).sort({ name: 1 }).toArray();
+      res.send(result);
+    });
+
+
+    app.get('/foods/:id', async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await myCol.findOne(query);
       res.send(result)
     })
 
@@ -54,9 +74,44 @@ async function run() {
       res.send(result)
     })
 
-    app.get('/all-foods', async(req, res)=>{
-      const result = await myCol.find().toArray();
+    app.put('/foods/:id', async (req, res) => {
+      const id = req.params.id;
+      const filter = { _id: new ObjectId(id) };
+      const options = { upsert: true };
+      const updatedPost = req.body;
+      const updatedDoc = {
+        $set : {
+          ...updatedPost
+        }
+      }
+
+      const result = await myCol.updateOne(filter, updatedDoc, options);
+      res.send(result)
+
+    })
+
+    app.delete('/foods/:id', async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await myCol.deleteOne(query);
+      res.send(result)
+    })
+
+
+    //Request api
+
+    app.post('/requests', async (req, res) => {
+      const requestedData = req.body;
+      const result = await reqCol.insertOne(requestedData);
+      res.send(result)
+    })
+
+    app.get('/requested-foods', async (req, res) => {
+      const userEmail = req.query.email;
+      const query = { user_email: userEmail };
+      const result = await reqCol.find(query).toArray();
       res.send(result);
+
     })
 
 
