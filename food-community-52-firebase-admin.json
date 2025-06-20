@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "food-community-52",
+  "private_key_id": "77b755603c6ddd34edaa53280d25d9c26d6758bf",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCmeMelXxueFjgi\nCNXXUTRQ/JyTHapgBLUUwIGI1p8U30iXQV35jUAvF61n1xjo7Cxk6d6q2E0CxY/G\n1ZT+iPrCtcG1MDRfVCmgAeK3w+3LMOXg5FMaeLs7IBvEhe/NzB6g2xFLv/ZS6IRE\nUZ6RA3AK57OzXOdmUrIFfnM8q2auxoODQ0PSt6uo2lbbs0s/P1gr/dHhwCmUz3mY\naZJvfpHIVaeyVxM6IkymB8EpVF0E7ygBUIZGkqzE4OMKIJcRI8T5+Wqw2V52VQ3J\nITDn3mfWHD6pU62+eCC/xo+B2GbNntqVvwUKlDonJypTTdal8ZAjsRIF2mOx8lnG\nUav99lMFAgMBAAECggEAJAVS58bcVjjnFQA16zUEPbjnVVLwNH4YQ6EC9l3ARtco\noSfxAmhMuNPl/ufVWUMPORe8yVlr0nt2qJa6+lef8OU8wKypTG5M4nU9/jbsO5D9\nUMv+6mWw17KTJ5M2qCBwiSxVwf8LuPVcd1700Vp90jJAGUGzRVoD8Lnji/9nhM4Q\nGx5RNnKIo3UkO2q3+pwbgu3dUKW/b502sA7t4W1qPLYox69savg/yGcTA24xQToi\nKiNahgqins3cJMmEDpwVNlH0TKjsQ06yiCspmaWw0FaebFADWbL5YfTypKCwZetm\nNEXQcCJwz4WIlQWQ+OUra2wNjg25muQvPJJsifBY8QKBgQDoeoSpb6VwPec0+WAu\nZa4tG7wX36fukUdcw2Tvd9rLVTXHk2zp7O9ax5Q5bfD0ElntXgo29xuiHOKgKqef\n4B3JqCnqYmDUZSViQt8Ms2URX5V4F0AElQxMVw45cvuJXeJ6HT4zgdiN3FK9RbPx\nV68o3WH0teaC9YVwkZEcz9nOkQKBgQC3UJq+mtck7ckkm+XOStmwIP1AxoPpu/kL\nZJITXHVat+E/GmATJyQZ2SoZHB179V6btNpjYLhwXIP1xHensu16fRfgaF9UiEoL\nFqmWVSvMPzbiLKGR1X497+D1EsmoEP6mfmpEVhfWVmwiTh+FgEM8t+kJR+6mFd3V\nGrVWa6sfNQKBgFvmStj79IdJQUO0rOvKcC8Ovq0lUapCLdaiuxza4VftyEOrqKtU\naU4WhSaqqkyhkID/4sPVrUvJZWDxW7AclUnpOyCXYTW1AjE0xB2uMO7MPTbq4fit\nvt3SsCHPrVWhEm05cCRGWQfDJ8YAbuChy/E4ioeE/KmaSvSz5oxgMfaxAoGAKZwm\nQ/WpuDwxWBn7A+SBnTUfx0BIWRnN4gQmFDb8fGcYvdYi0LYlv6hHogN7vdNocjeP\nCte9heO6IGNENdCrjw4uCUYnvWxiQjoWrIUQt//xWU2ALzYivbRhf7+P/pI8+1Xe\nkTxplMFxMihBh3Ah0vp77xtg1FpKTEEPwFoYMbECgYEAyYJHB9VhPbkhS46DcWGz\nVtxOduSjtAdk4cEhGEHPCnB3AqEW4F2BwZhObfVVCXS9F5iAW0xZIeVFMEp8SpVS\nzdkOn2VcEYauuUzMmgTnMDoUjuaGI6m++tqkzZwd8DswgcOEi9ejWy+JFznA8G1p\n4fkKS+kwHtAC7SkxTUjc3FA=\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@food-community-52.iam.gserviceaccount.com",
+  "client_id": "105803040057665740298",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40food-community-52.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

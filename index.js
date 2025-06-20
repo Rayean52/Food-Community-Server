@@ -1,5 +1,7 @@
 require('dotenv').config();
 const express = require('express')
+const admin = require("./firebase-admin.js");
+const cookieParser = require("cookie-parser");
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const cors = require('cors');
 const app = express()
@@ -7,8 +9,29 @@ const port = process.env.PORT || 3000;
 
 
 // Middleware
-app.use(cors());
 app.use(express.json());
+app.use(cookieParser());
+app.use(cors({
+  origin: 'http://localhost:5173',
+  credentials: true
+}));
+
+
+// Verify token
+const verifyToken = async (req, res, next) => {
+  const token = req.cookies.accessToken;
+
+  if (!token) return res.status(401).send("Access denied. No token provided.");
+
+  try {
+    const decoded = await admin.auth().verifyIdToken(token);
+    req.user = decoded;
+    next();
+  } catch (err) {
+    res.status(403).send("Invalid or expired token.");
+  }
+};
+
 
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@database.ladqix6.mongodb.net/?retryWrites=true&w=majority&appName=Database`;
 
@@ -42,7 +65,7 @@ async function run() {
       res.send(result)
     })
 
-    app.get('/foods', async (req, res) => {
+    app.get('/foods', verifyToken, async (req, res) => {
       const userEmail = req.query.email;
 
       let query = {};
@@ -80,7 +103,7 @@ async function run() {
       const options = { upsert: true };
       const updatedPost = req.body;
       const updatedDoc = {
-        $set : {
+        $set: {
           ...updatedPost
         }
       }
@@ -106,13 +129,38 @@ async function run() {
       res.send(result)
     })
 
-    app.get('/requested-foods', async (req, res) => {
+    app.get('/requested-foods', verifyToken, async (req, res) => {
       const userEmail = req.query.email;
       const query = { user_email: userEmail };
       const result = await reqCol.find(query).toArray();
       res.send(result);
 
     })
+
+
+    //FireBase Token related api
+    app.post("/api/auth", async (req, res) => {
+      const authHeader = req.headers.authorization;
+
+      if (!authHeader?.startsWith("Bearer ")) return res.sendStatus(401);
+      const idToken = authHeader.split("Bearer ")[1];
+
+      try {
+        const decodedToken = await admin.auth().verifyIdToken(idToken);
+        const uid = decodedToken.uid;
+
+        // Set token as HTTP-only cookie
+        res.cookie("accessToken", idToken, {
+          httpOnly: true,
+          secure: false, // only over HTTPS
+        });
+
+        res.send({ success: true });
+      } catch (err) {
+        console.error("Token verification failed:", err);
+        res.status(401).send({ error: "Unauthorized Access" });
+      }
+    });
 
 
 
