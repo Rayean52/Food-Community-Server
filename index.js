@@ -12,7 +12,10 @@ const port = process.env.PORT || 3000;
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: ['http://localhost:5173',
+    'https://food-community-52.web.app',
+    'https://food-share-server-5lo9nkaxg-abdullah-rayeans-projects.vercel.app/'
+  ],
   credentials: true
 }));
 
@@ -48,7 +51,7 @@ const client = new MongoClient(uri, {
 async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
+    // await client.connect();
 
     // Foods Data Collection
     const myData = client.db('FoodsData');
@@ -65,16 +68,14 @@ async function run() {
       res.send(result)
     })
 
-    app.get('/foods', verifyToken, async (req, res) => {
+    app.get('/foods', async (req, res) => {
       const userEmail = req.query.email;
 
       let query = {};
 
       if (userEmail) {
-        console.log("Filtering by donor email:", userEmail);
         query.user_email = userEmail;
       } else {
-        console.log("No email filter, showing only available foods");
         query.availability = 'Available';
       }
 
@@ -83,7 +84,7 @@ async function run() {
     });
 
 
-    app.get('/foods/:id', async (req, res) => {
+    app.get('/foods/:id', verifyToken, async (req, res) => {
       const id = req.params.id;
       const query = { _id: new ObjectId(id) };
       const result = await myCol.findOne(query);
@@ -152,7 +153,7 @@ async function run() {
         // Set token as HTTP-only cookie
         res.cookie("accessToken", idToken, {
           httpOnly: true,
-          secure: false, // only over HTTPS
+          secure: true, 
         });
 
         res.send({ success: true });
@@ -165,8 +166,8 @@ async function run() {
 
 
     // Send a ping to confirm a successful connection
-    await client.db("admin").command({ ping: 1 });
-    console.log("Pinged your deployment. You successfully connected to MongoDB!");
+    // await client.db("admin").command({ ping: 1 });
+    // console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
     // Ensures that the client will close when you finish/error
     // await client.close();
