@@ -12,12 +12,15 @@ const port = process.env.PORT || 3000;
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-  origin: ['http://localhost:5173',
+  origin: [
+    'http://localhost:5173',
     'https://food-community-52.web.app',
-    'https://food-share-server-5lo9nkaxg-abdullah-rayeans-projects.vercel.app/'
+    'https://foodhub-community-fv0hwxbkr-abdullah-rayeans-projects.vercel.app',
   ],
-  credentials: true
+  credentials: true,
+  // allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 
 
 // Verify token
@@ -84,7 +87,7 @@ async function run() {
     });
 
 
-    app.get('/foods/:id', verifyToken, async (req, res) => {
+    app.get('/foods/:id', async (req, res) => {
       const id = req.params.id;
       const query = { _id: new ObjectId(id) };
       const result = await myCol.findOne(query);
@@ -93,7 +96,7 @@ async function run() {
 
     app.get('/feature-foods', async (req, res) => {
       const result = await myCol.aggregate([
-        { $sample: { size: 9 } }
+        { $sample: { size: 12 } }
       ]).toArray()
       res.send(result)
     })
@@ -153,7 +156,8 @@ async function run() {
         // Set token as HTTP-only cookie
         res.cookie("accessToken", idToken, {
           httpOnly: true,
-          secure: true, 
+          secure: process.env.NODE_ENV === "production",
+          sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
         });
 
         res.send({ success: true });
